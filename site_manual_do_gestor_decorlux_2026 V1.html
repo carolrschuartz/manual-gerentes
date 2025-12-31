@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manual do Gestor | Decorlux 2026</title>
+  <style>
+    :root{
+      /* Paleta original (azul institucional / diretoria) */
+      --bg:#0b1220;           /* azul escuro */
+      --panel:#0f1a30;        /* azul profundo */
+      --panel2:#111f3a;       /* azul médio */
+      --text:#e8eefc;         /* branco frio */
+      --muted:#b8c4e3;        /* azul claro */
+      --brand:#4ea7ff;        /* azul destaque */
+      --ok:#4ea7ff;           /* usar azul também para status ok */
+      --warn:#ffcc66;         /* alerta permanece neutro */         /* alerta */
+      --border:rgba(255,255,255,.10);
+      --shadow:0 12px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:radial-gradient(1200px 700px at 20% 0%, rgba(78,167,255,.22), transparent 60%),
+                 radial-gradient(900px 600px at 90% 10%, rgba(78,167,255,.10), transparent 55%),
+                 var(--bg);
+      color:var(--text);
+      font-family:var(--sans);
+      line-height:1.55;
+    }
+
+    a{color:inherit}
+    .app{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:18px;
+      height:100vh;
+      padding:18px;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-width:260px;
+    }
+
+    .brand{
+      padding:18px 18px 12px;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(78,167,255,.10), transparent);
+    }
+    .brand h1{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .badge{
+      font-size:12px;
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(78,167,255,.14);
+      border:1px solid rgba(78,167,255,.28);
+      color:var(--text);
+    }
+    .brand p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+
+    .side-controls{
+      padding:12px 14px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .search{
+      flex:1;
+      position:relative;
+    }
+    .search input{
+      width:100%;
+      padding:10px 12px 10px 34px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      outline:none;
+    }
+    .search input::placeholder{color:rgba(232,238,252,.55)}
+    .search svg{
+      position:absolute;
+      left:10px;
+      top:50%;
+      transform:translateY(-50%);
+      opacity:.8;
+    }
+
+    .btn{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      cursor:pointer;
+    }
+    .btn:hover{border-color:rgba(78,167,255,.45)}
+
+    nav{
+      padding:10px;
+      overflow:auto;
+    }
+
+    .nav-group{
+      margin:8px 0 12px;
+      padding:10px;
+      border:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,.02);
+      border-radius:14px;
+    }
+    .nav-group h3{
+      margin:0 0 6px;
+      font-size:12px;
+      color:rgba(232,238,252,.75);
+      letter-spacing:.35px;
+      text-transform:uppercase;
+    }
+    .nav-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:6px;
+    }
+    .nav-list a{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      text-decoration:none;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+      color:var(--text);
+      transition:all .15s ease;
+    }
+    .nav-list a small{color:rgba(232,238,252,.55)}
+    .nav-list a:hover{
+      background:rgba(78,167,255,.08);
+      border-color:rgba(78,167,255,.24);
+    }
+    .nav-list a.active{
+      background:rgba(78,167,255,.14);
+      border-color:rgba(78,167,255,.35);
+    }
+
+    .side-footer{
+      margin-top:auto;
+      padding:14px 16px;
+      border-top:1px solid var(--border);
+      color:rgba(232,238,252,.70);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    /* Main */
+    .main{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+      position:relative;
+    }
+
+    /* Fundo sutil (dinâmico e executivo) */
+    .main::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(900px 520px at 15% 0%, rgba(78,167,255,.08), transparent 60%),
+        radial-gradient(820px 520px at 95% 10%, rgba(78,167,255,.06), transparent 60%),
+        linear-gradient(transparent, transparent);
+      pointer-events:none;
+      z-index:0;
+    }
+    .topbar, .content{position:relative; z-index:1;}
+
+    /* Cards mais “diretoria” + toque dinâmico */
+    .card{
+      grid-column: span 12;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .14s ease, border-color .14s ease, background .14s ease;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:3px;
+      background:linear-gradient(90deg, rgba(78,167,255,.0), rgba(78,167,255,.55), rgba(78,167,255,.0));
+      opacity:.9;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(78,167,255,.25);
+      background: rgba(255,255,255,.035);
+    }
+
+    /* Tags mais elegantes */
+    .tag.brand{border-color:rgba(78,167,255,.35); background:rgba(78,167,255,.10)}
+    .tag.ok{border-color:rgba(78,167,255,.35); background:rgba(78,167,255,.10)}
+
+    /* Personagem com transparência e sem fundo */
+    .mascot{background:transparent;}
+
+    .topbar{
+      padding:14px 18px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:space-between;
+      background:linear-gradient(180deg, rgba(78,167,255,.10), transparent);
+    }
+
+      padding:14px 18px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:space-between;
+      background:linear-gradient(180deg, rgba(78,167,255,.10), transparent);
+    }
+
+    .topbar .title{
+      display:flex;
+      align-items:baseline;
+      gap:10px;
+      min-width:0;
+    }
+    .topbar h2{margin:0; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .topbar span{color:rgba(232,238,252,.65); font-size:12.5px}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      font-size:12px;
+      color:rgba(232,238,252,.80);
+    }
+
+    .content{
+      padding:18px;
+      overflow:auto;
+      scroll-behavior:smooth;
+    }
+
+    .hero{
+      border:1px solid rgba(245,243,232,.20);
+      background:linear-gradient(135deg, rgba(111,177,168,.18), rgba(47,111,115,.10));
+      border-radius:22px;
+      padding:18px;
+      display:grid;
+      grid-template-columns: 1fr 220px;
+      gap:14px;
+      align-items:center;
+      margin-bottom:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-80px -120px auto auto;
+      width:340px;
+      height:340px;
+      background:radial-gradient(circle at 30% 30%, rgba(143,201,189,.30), transparent 62%);
+      filter:blur(0px);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .hero h3{margin:0; font-size:18px; letter-spacing:.2px;}
+    .hero p{margin:0; color:rgba(245,243,232,.86)}
+    .hero-right{
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      gap:10px;
+    }
+    .mascot{
+      width:190px;
+      max-width:100%;
+      height:auto;
+      filter: drop-shadow(0 14px 26px rgba(0,0,0,.28));
+      user-select:none;
+      -webkit-user-drag:none;
+    }
+    .speech{
+      display:none;
+    }
+
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr;}
+      .hero-right{justify-content:flex-start;}
+      .mascot{width:150px;}
+    }
+
+    /* Modo Diretoria: tipografia mais sóbria */
+    h4{letter-spacing:.15px}
+    .card{background:rgba(245,243,232,.03)}
+    .btn{border-color:rgba(245,243,232,.18)}
+    .btn:hover{border-color:rgba(111,177,168,.55)}
+    .pill{border-color:rgba(245,243,232,.18)}
+
+    /* Impressão / PDF (fundo branco) */
+    @media print{
+      body{background:#fff !important; color:#111 !important;}
+      .app{grid-template-columns: 1fr !important; padding:0 !important; height:auto !important;}
+      .sidebar{display:none !important;}
+      .main{border:none !important; box-shadow:none !important; border-radius:0 !important;}
+      .topbar{display:none !important;}
+      .content{padding:24px !important; overflow:visible !important;}
+      .hero{background:#fff !important; border:1px solid #ddd !important; grid-template-columns: 1fr 180px !important;}
+      .hero::before{display:none !important;}
+      .mascot{filter:none !important;}
+      .card{break-inside:avoid; page-break-inside:avoid; background:#fff !important; border:1px solid #ddd !important;}
+      .tag, .pill{border:1px solid #ddd !important; background:#fff !important; color:#111 !important;}
+      .callout{border:1px solid #bbb !important; background:#f7f7f7 !important; color:#111 !important;}
+      details{border:1px solid #ddd !important; background:#fff !important;}
+      details[open] .body{color:#111 !important;}
+      /* Força detalhes abertos */
+      details{open:true;}
+      a{text-decoration:none !important; color:#111 !important;}
+      .hr{background:#ddd !important;}
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+
+    .card{
+      grid-column: span 12;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:16px;
+    }
+    .card h4{margin:0 0 10px; font-size:15px;}
+    .card p{margin:0 0 10px; color:rgba(232,238,252,.80)}
+
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:8px 0 0;
+    }
+    .tag{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.02);
+      color:rgba(232,238,252,.75);
+    }
+    .tag.ok{border-color:rgba(78,167,255,.10); background:rgba(78,167,255,.10)}
+    .tag.brand{border-color:rgba(78,167,255,.35); background:rgba(78,167,255,.10)}
+    .tag.warn{border-color:rgba(255,204,102,.35); background:rgba(255,204,102,.09)}
+
+    details{
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.02);
+      border-radius:14px;
+      padding:12px 12px;
+      margin-top:10px;
+    }
+    details summary{
+      cursor:pointer;
+      font-weight:600;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    details summary::-webkit-details-marker{display:none}
+    details summary small{color:rgba(232,238,252,.60); font-weight:500}
+    details .body{margin-top:10px; color:rgba(232,238,252,.82)}
+
+    ol,ul{margin:10px 0 0 20px}
+    li{margin:6px 0}
+
+    .callout{
+      margin-top:10px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(78,167,255,.30);
+      background:rgba(78,167,255,.08);
+      color:rgba(232,238,252,.85);
+    }
+    .callout strong{color:var(--text)}
+
+    .hr{
+      height:1px;
+      background:rgba(255,255,255,.10);
+      margin:16px 0;
+      border:0;
+    }
+
+    .kbd{font-family:var(--mono); font-size:12px; padding:2px 6px; border:1px solid rgba(255,255,255,.18); border-bottom-color:rgba(255,255,255,.08); border-radius:8px; background:rgba(0,0,0,.25)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .app{grid-template-columns: 1fr; height:auto}
+      .sidebar{position:sticky; top:0; z-index:2}
+      .main{min-height:70vh}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação do Manual">
+      <div class="brand">
+        <h1>
+          Manual do Gestor
+          <span class="badge">Decorlux • 2026</span>
+        </h1>
+        <p>Processos, Políticas e Protocolos. Referência prática para líderes.</p>
+      </div>
+
+      <div class="side-controls">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M11 18C14.866 18 18 14.866 18 11C18 7.13401 14.866 4 11 4C7.13401 4 4 7.13401 4 11C4 14.866 7.13401 18 11 18Z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <input id="search" type="search" placeholder="Buscar no manual (ex: PIP, férias, banco)..." autocomplete="off" />
+        </div>
+        <button class="btn" id="expandAll" title="Expandir/Recolher tudo">Expandir</button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <h3>Início</h3>
+          <ul class="nav-list">
+            <li><a href="#sec-1" data-sec="sec-1"><span>1. Apresentação</span><small>Visão geral</small></a></li>
+            <li><a href="#sec-2" data-sec="sec-2"><span>2. Objetivo</span><small>Finalidade</small></a></li>
+            <li><a href="#sec-3" data-sec="sec-3"><span>3. Papel do Gestor</span><small>Diretrizes</small></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>Processos de Pessoas</h3>
+          <ul class="nav-list">
+            <li><a href="#sec-4" data-sec="sec-4"><span>4. Recrutamento e Seleção</span><small>Vagas & entrevistas</small></a></li>
+            <li><a href="#sec-5" data-sec="sec-5"><span>5. Admissão e Onboarding</span><small>Primeiros 7 dias</small></a></li>
+            <li><a href="#sec-6" data-sec="sec-6"><span>6. Experiência (45/90)</span><small>Avaliações</small></a></li>
+            <li><a href="#sec-7" data-sec="sec-7"><span>7. Gestão Ativa</span><small>Feedback & indicadores</small></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>Políticas</h3>
+          <ul class="nav-list">
+            <li><a href="#sec-8" data-sec="sec-8"><span>8. Banco de Horas</span><small>Compensações</small></a></li>
+            <li><a href="#sec-9" data-sec="sec-9"><span>9. Bonificação</span><small>Regras</small></a></li>
+            <li><a href="#sec-10" data-sec="sec-10"><span>10. Férias</span><small>Planejamento</small></a></li>
+            <li><a href="#sec-11" data-sec="sec-11"><span>11. Comunicação Interna</span><small>Canais</small></a></li>
+            <li><a href="#sec-12" data-sec="sec-12"><span>12. Desligamentos</span><small>PIP</small></a></li>
+            <li><a href="#sec-13" data-sec="sec-13"><span>13. Responsabilidades Operacionais</span><small>Fechamento</small></a></li>
+            <li><a href="#sec-14" data-sec="sec-14"><span>14. Considerações Finais</span><small>Encerramento</small></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="side-footer">
+        <span>Dica: use <span class="kbd">Ctrl</span> + <span class="kbd">F</span> também</span>
+        <span id="count">0</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title">
+          <h2 id="pageTitle">Manual do Gestor</h2>
+          <span id="pageSub">Decorlux • 2026</span>
+        </div>
+        <div class="actions">
+          <span class="pill" title="Orientação interna"><strong>Tipo:</strong>&nbsp;Orientação interna</span>
+          <button class="btn" id="editToggle" title="Ativar edição">Editar</button>
+          <button class="btn" id="saveEdits" title="Salvar alterações">Salvar</button>
+          <button class="btn" id="print" title="Imprimir / Salvar em PDF">Imprimir</button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="hero" id="top">
+          <div class="hero-left">
+            <h3>Manual do Gestor Decorlux</h3>
+            <p>Este site organiza o <strong>Manual do Gestor</strong> em seções consultáveis, com navegação rápida e busca integrada.</p>
+            <div class="meta">
+              <span class="tag brand">Credibilidade</span>
+              <span class="tag brand">Empatia</span>
+              <span class="tag brand">Agilidade</span>
+              <span class="tag brand">União</span>
+              <span class="tag ok">Padrões & compliance</span>
+            </div>
+            <div class="callout" style="margin-top:12px">
+              <strong>Dica:</strong> clique em <b>Editar</b> (com senha) para atualizar o conteúdo e depois use <b>Imprimir</b> para gerar o PDF com fundo branco.
+            </div>
+          </div>
+          <div class="hero-right">
+            <!--
+              Personagem (mascote):
+              1) salve a imagem do personagem como "mascot.png" na mesma pasta do arquivo HTML
+              2) ou substitua o src abaixo pelo nome do arquivo que você usar
+            -->
+            <img class="mascot" src="mascot_transparent.png" alt="Personagem guia do Manual do Gestor" />
+          </div>
+        </section>
+
+        <!-- 1 -->
+        <section class="card" id="sec-1" data-title="1. Apresentação" data-keywords="apresentação introdução manual gestor">
+          <h4>1. Apresentação</h4>
+          <p>Este Manual do Gestor foi desenvolvido para apoiar os líderes da Decorlux na condução adequada dos processos de gestão de pessoas, garantindo padronização, clareza de responsabilidades e alinhamento com as diretrizes internas da empresa.</p>
+          <p>O manual reúne orientações práticas, políticas e protocolos que devem ser observados no exercício da função de liderança, servindo como referência para a tomada de decisões no dia a dia.</p>
+        </section>
+
+        <!-- 2 -->
+        <section class="card" id="sec-2" data-title="2. Objetivo do Manual" data-keywords="objetivo propósito treinamento liderança">
+          <h4>2. Objetivo do Manual</h4>
+          <ul>
+            <li>Reforçar o conhecimento dos gestores sobre processos e políticas internas;</li>
+            <li>Garantir a aplicação correta dos protocolos pela liderança;</li>
+            <li>Padronizar práticas de gestão entre todas as áreas;</li>
+            <li>Reduzir riscos operacionais, trabalhistas e de comunicação;</li>
+            <li>Fortalecer o papel do gestor como multiplicador das diretrizes da empresa.</li>
+          </ul>
+        </section>
+
+        <!-- 3 -->
+        <section class="card" id="sec-3" data-title="3. Papel do Gestor na Decorlux" data-keywords="papel do gestor cultura credibilidade empatia agilidade união">
+          <h4>3. Papel do Gestor na Decorlux</h4>
+          <p>Na Decorlux, a excelência começa no gestor que lidera com <strong>credibilidade, empatia, agilidade e união</strong>.</p>
+          <p>O gestor conecta estratégia e execução, sendo responsável por conduzir pessoas, processos e resultados de forma alinhada à cultura organizacional.</p>
+          <details open>
+            <summary>Responsabilidades essenciais <small>O que se espera do líder</small></summary>
+            <div class="body">
+              <ul>
+                <li>Garantir o cumprimento das políticas e protocolos internos;</li>
+                <li>Atuar como referência comportamental para sua equipe;</li>
+                <li>Promover ambiente ético, respeitoso e produtivo;</li>
+                <li>Manter comunicação clara e constante com o RH;</li>
+                <li>Assegurar decisões consistentes e alinhadas à empresa.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <hr class="hr" />
+
+        <!-- 4 -->
+        <section class="card" id="sec-4" data-title="4. Recrutamento e Seleção" data-keywords="recrutamento seleção vaga glpi entrevista triagem rh">
+          <h4>4. Recrutamento e Seleção</h4>
+          <p>Objetivo: garantir atração e contratação de profissionais alinhados às necessidades do negócio e à cultura Decorlux.</p>
+          <details open>
+            <summary>4.1 Responsabilidades do Gestor <small>Abertura de vaga</small></summary>
+            <div class="body">
+              <ul>
+                <li>Solicitar abertura da vaga via link oficial (GLPI);</li>
+                <li>Atualizar e validar o descritivo, garantindo clareza de responsabilidades, requisitos e perfil esperado;</li>
+                <li>Atuar de forma colaborativa durante o processo seletivo.</li>
+              </ul>
+              <div class="callout"><strong>Obrigatório:</strong> nenhuma vaga deve ser aberta/divulgada sem envolvimento do RH.</div>
+            </div>
+          </details>
+          <details>
+            <summary>4.2 Papel do RH <small>Divulgação & triagem</small></summary>
+            <div class="body">
+              <ul>
+                <li>Alinhar o perfil da vaga com o gestor;</li>
+                <li>Realizar a abertura da vaga nas plataformas de divulgação;</li>
+                <li>Executar a triagem inicial de currículos;</li>
+                <li>Conduzir avaliação comportamental.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>4.3 Entrevistas <small>Condução compartilhada</small></summary>
+            <div class="body">
+              <p><strong>Gestor:</strong> entrevista técnica. <strong>RH:</strong> avaliação comportamental.</p>
+              <ul>
+                <li>Definir com o RH o número de etapas (1 ou 2);</li>
+                <li>Definir formato: presencial, online ou híbrido;</li>
+                <li>Garantir critérios claros e decisões alinhadas.</li>
+              </ul>
+            </div>
+          </details>
+          <div class="meta">
+            <span class="tag brand">GLPI</span>
+            <span class="tag">Entrevista técnica</span>
+            <span class="tag">Avaliação comportamental</span>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section class="card" id="sec-5" data-title="5. Admissão e Onboarding" data-keywords="admissão onboarding feedz integração 7 dias acessos ferramentas">
+          <h4>5. Admissão e Onboarding</h4>
+          <p>Objetivo: integrar o novo colaborador à empresa e ao setor com estrutura, clareza e acompanhamento.</p>
+          <details open>
+            <summary>5.1 Responsabilidades do RH <small>Onboarding institucional</small></summary>
+            <div class="body">
+              <ul>
+                <li>Trâmites burocráticos e data de corte;</li>
+                <li>Registro e preenchimento na plataforma Feedz;</li>
+                <li>Integração institucional com o RH.</li>
+              </ul>
+            </div>
+          </details>
+          <details open>
+            <summary>5.2 Responsabilidades do Gestor <small>Onboarding setorial (7 dias)</small></summary>
+            <div class="body">
+              <ul>
+                <li>Elaborar cronograma dos primeiros 7 dias;</li>
+                <li>Integrar o colaborador aos processos internos, padrões de atendimento e dinâmica da equipe;</li>
+                <li>Solicitar acessos e ferramentas de trabalho;</li>
+                <li>Promover integração com outros setores quando aplicável.</li>
+              </ul>
+              <div class="callout"><strong>Link:</strong> Feedz – Onboarding (inserir URL interna)</div>
+            </div>
+          </details>
+          <div class="meta">
+            <span class="tag brand">Feedz</span>
+            <span class="tag">Onboarding 7 dias</span>
+            <span class="tag">Acessos</span>
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section class="card" id="sec-6" data-title="6. Jornada do Colaborador e Experiência" data-keywords="experiência 90 dias 45 dias feedback 1:1 efetivação email feedz">
+          <h4>6. Jornada do Colaborador e Período de Experiência</h4>
+          <p>Duração: <strong>90 dias</strong>, divididos em <strong>2 ciclos de 45 dias</strong>.</p>
+          <details open>
+            <summary>6.1 Primeiro ciclo (45 dias) <small>Feedback presencial</small></summary>
+            <div class="body">
+              <ul>
+                <li>Realizar feedback presencial (gestor e colaborador);</li>
+                <li>Registrar avaliação na Feedz ao final do ciclo;</li>
+                <li>Alinhar expectativas e desempenho.</li>
+              </ul>
+            </div>
+          </details>
+          <details open>
+            <summary>6.2 Segundo ciclo (90 dias) <small>Com presença do RH</small></summary>
+            <div class="body">
+              <ul>
+                <li>Feedback e 1:1 presencial com presença do RH;</li>
+                <li>Formalização do processo na Feedz;</li>
+                <li>Retorno por e-mail: efetivação ou não;</li>
+                <li>Avaliação de 90 dias pode ser personalizada.</li>
+              </ul>
+              <div class="callout"><strong>Nota:</strong> gestão ativa deve existir durante todo o período.</div>
+            </div>
+          </details>
+          <details>
+            <summary>6.3 Ajustes <small>Alinhamento com RH</small></summary>
+            <div class="body">
+              <p>Ajustes de salário ou mudanças relevantes devem ocorrer somente com alinhamento e orientação do RH.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 7 -->
+        <section class="card" id="sec-7" data-title="7. Gestão Ativa de Pessoas" data-keywords="gestão ativa desempenho feedback pdi indicadores absenteísmo rotatividade skill mapping">
+          <h4>7. Gestão Ativa de Pessoas</h4>
+          <p>Gestão ativa é responsabilidade contínua: acompanhamento de desempenho, comunicação clara, alinhamento de expectativas e desenvolvimento.</p>
+          <details open>
+            <summary>7.1 Responsabilidades contínuas <small>Rotina de liderança</small></summary>
+            <div class="body">
+              <ul>
+                <li>Acompanhar desempenho individual e do time;</li>
+                <li>Realizar alinhamentos e reuniões 1:1;</li>
+                <li>Manter rotina de feedback;</li>
+                <li>Compartilhar percepções relevantes com o RH.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>7.2 Desenvolvimento e PDI <small>Plano de Desenvolvimento</small></summary>
+            <div class="body">
+              <p>O gestor deve apoiar a elaboração e acompanhamento de um <strong>PDI</strong> quando aplicável, com orientação do RH.</p>
+            </div>
+          </details>
+          <details>
+            <summary>7.3 Avaliação e competências <small>Skill Mapping</small></summary>
+            <div class="body">
+              <ul>
+                <li>Avaliação de desempenho escrita (quando solicitada);</li>
+                <li>Avaliação de postura comportamental;</li>
+                <li>Mapeamento de competências (Skill Mapping).</li>
+              </ul>
+            </div>
+          </details>
+          <details open>
+            <summary>7.4 Indicadores de gestão <small>O que acompanhar</small></summary>
+            <div class="body">
+              <ul>
+                <li><strong>Absenteísmo</strong></li>
+                <li><strong>Rotatividade</strong> do setor</li>
+                <li>Rotina e qualidade dos feedbacks</li>
+                <li>Evolução de PDIs</li>
+                <li>Alinhamento de expectativas e entregas</li>
+              </ul>
+              <div class="callout"><strong>Diretriz:</strong> indicadores devem apoiar decisões e ações práticas, não apenas controle.</div>
+            </div>
+          </details>
+        </section>
+
+        <hr class="hr" />
+
+        <!-- 8 -->
+        <section class="card" id="sec-8" data-title="8. Banco de Horas" data-keywords="banco de horas compensação dp email atraso não é banco junho dezembro">
+          <h4>8. Banco de Horas</h4>
+          <details open>
+            <summary>8.1 Diretrizes <small>Responsabilidade do gestor</small></summary>
+            <div class="body">
+              <p>O RH envia relação mensal do banco, porém é responsabilidade do gestor alinhar a compensação com o colaborador.</p>
+              <ul>
+                <li>Todos têm acesso ao banco atualizado diariamente;</li>
+                <li>Vigência com encerramentos em <strong>Junho</strong> e <strong>Dezembro</strong>;</li>
+                <li>Alinhamentos devem ser enviados ao e-mail do DP.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>8.2 Encerramento <small>Pagamentos e descontos</small></summary>
+            <div class="body">
+              <ul>
+                <li>Banco positivo não zerado: pagamento com <strong>55%</strong> de acréscimo (conforme política);</li>
+                <li>Banco negativo: desconto conforme regra interna.</li>
+              </ul>
+              <div class="callout"><strong>Atenção:</strong> atraso <em>não</em> é banco de horas.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9 -->
+        <section class="card" id="sec-9" data-title="9. Política de Bonificação" data-keywords="bonificação premiação cartão regras evidências validação salário">
+          <h4>9. Política de Bonificação</h4>
+          <details open>
+            <summary>9.1 Diretrizes <small>Clareza e conformidade</small></summary>
+            <div class="body">
+              <ul>
+                <li>Toda bonificação/premiação deve ser paga em <strong>cartão</strong> para esse fim;</li>
+                <li>Não é considerada salário desde que haja regra clara e evidências;</li>
+                <li>Nova premiação precisa passar por validação antes de ser adotada;</li>
+                <li>Prêmios sem regras claras podem gerar riscos para a empresa;</li>
+                <li>Prêmios podem ser revisados/retirados quando a empresa julgar necessário.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- 10 -->
+        <section class="card" id="sec-10" data-title="10. Política de Férias" data-keywords="férias planejamento planilha novembro mudança justificativa direito da empresa">
+          <h4>10. Política de Férias</h4>
+          <details open>
+            <summary>10.1 Diretrizes <small>Planejamento anual</small></summary>
+            <div class="body">
+              <ul>
+                <li>A empresa adota férias remuneradas e pode conceder férias coletivas em alguns anos;</li>
+                <li>Gestor deve planejar férias da equipe no início do ano (planilha enviada em novembro);</li>
+                <li>Solicitações de mudança devem ser evitadas e justificadas por e-mail quando necessário;</li>
+                <li>A definição de data é direito da empresa, exercido com parceria sempre que possível.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- 11 -->
+        <section class="card" id="sec-11" data-title="11. Comunicação Interna" data-keywords="comunicação interna canais oficiais alinhamento ruídos gestor">
+          <h4>11. Política de Comunicação Interna</h4>
+          <p>O gestor é o principal canal de comunicação com a equipe e deve assegurar repasse claro de informações oficiais.</p>
+          <details>
+            <summary>11.1 Canais <small>Inserir lista oficial</small></summary>
+            <div class="body">
+              <p><em>Substitua este bloco pela lista dos canais oficiais (ex.: e-mail, WhatsApp corporativo, Feedz, intranet, reuniões etc.).</em></p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 12 -->
+        <section class="card" id="sec-12" data-title="12. Política de Desligamentos" data-keywords="desligamento pip plano de recuperação checkpoints rh evidências">
+          <h4>12. Política de Desligamentos</h4>
+          <p>A partir de 2026, desligamentos por desempenho/comportamento devem ser antecedidos por <strong>Plano de Recuperação (PIP)</strong>, salvo exceções legais ou orientações do RH/Diretoria.</p>
+          <details open>
+            <summary>12.1 Plano de Recuperação (PIP) <small>Estrutura</small></summary>
+            <div class="body">
+              <ul>
+                <li>Define pontos de melhoria, metas, prazos e critérios claros;</li>
+                <li>Prevê checkpoints e acompanhamento;</li>
+                <li>Deve ser construído com participação do RH;</li>
+                <li>Decisões devem ser baseadas em evidências e registros.</li>
+              </ul>
+              <div class="callout"><strong>Diretriz:</strong> desligamentos não devem ser conduzidos de forma isolada.</div>
+            </div>
+          </details>
+          <details>
+            <summary>12.2 Encerramento do PIP <small>Desfechos possíveis</small></summary>
+            <div class="body">
+              <ul>
+                <li>Evolução satisfatória e continuidade;</li>
+                <li>Extensão/ajustes conforme orientação;</li>
+                <li>Encaminhamento para desligamento com validação do RH.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- 13 -->
+        <section class="card" id="sec-13" data-title="13. Responsabilidades Operacionais" data-keywords="fechamento empresa gestores portas segurança">
+          <h4>13. Responsabilidades Operacionais do Gestor</h4>
+          <details open>
+            <summary>13.1 Fechamento da empresa <small>Portas e segurança</small></summary>
+            <div class="body">
+              <p>Todos os gestores são responsáveis por garantir o fechamento da empresa em casos de permanência de colaboradores além do horário.</p>
+              <ul>
+                <li>Zelar pela segurança do ambiente;</li>
+                <li>Garantir encerramento adequado das rotinas;</li>
+                <li>Comunicar situações excepcionais quando necessário.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- 14 -->
+        <section class="card" id="sec-14" data-title="14. Considerações Finais" data-keywords="considerações finais encerramento excelência liderança">
+          <h4>14. Considerações Finais</h4>
+          <p>Este manual consolida as principais responsabilidades, políticas e protocolos que orientam a atuação da liderança na Decorlux.</p>
+          <p>O gestor é agente fundamental da cultura, da conformidade e da excelência operacional. O cumprimento das diretrizes fortalece a empresa, protege as pessoas e sustenta decisões justas e alinhadas.</p>
+          <div class="meta">
+            <span class="tag ok">Excelência começa na liderança</span>
+          </div>
+        </section>
+
+        <div style="height:26px"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const qs = (s, el=document) => el.querySelector(s);
+    const qsa = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    const content = qs('#content');
+
+    // Restore saved edits BEFORE wiring features
+    const saved = localStorage.getItem('manualGestorEdits');
+    if (saved) {
+      content.innerHTML = saved;
+    }
+
+    const search = qs('#search');
+    const expandAllBtn = qs('#expandAll');
+    const printBtn = qs('#print');
+    const countEl = qs('#count');
+    const editToggle = qs('#editToggle');
+    const saveEdits = qs('#saveEdits');
+
+    // Build lists after potential restore
+    let cards = qsa('section.card', content);
+    let navLinks = qsa('.nav-list a');
+
+    function updateCount(){
+      const visible = cards.filter(c => c.style.display !== 'none').length;
+      countEl.textContent = `${visible}/${cards.length}`;
+    }
+
+    // Active nav highlighting
+    const scroller = qs('.content');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          navLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === entry.target.id));
+          const title = entry.target.dataset.title || entry.target.querySelector('h4')?.textContent || 'Manual do Gestor';
+          qs('#pageTitle').textContent = title;
+        }
+      });
+    }, { root: scroller, threshold: 0.45 });
+
+    cards.forEach(c => obs.observe(c));
+
+    function normalizeSimple(s){
+      return (s || '').toLowerCase();
+    }
+
+    function applySearch(){
+      const term = normalizeSimple(search.value.trim());
+      if(!term){
+        cards.forEach(c => c.style.display = '');
+        navLinks.forEach(a => a.style.opacity = '1');
+        updateCount();
+        return;
+      }
+      cards.forEach(c => {
+        const hay = normalizeSimple((c.dataset.title||'') + ' ' + (c.dataset.keywords||'') + ' ' + c.textContent);
+        c.style.display = hay.includes(term) ? '' : 'none';
+      });
+      navLinks.forEach(a => {
+        const sec = qs('#' + a.dataset.sec);
+        a.style.opacity = (!sec || sec.style.display === 'none') ? '.35' : '1';
+      });
+      updateCount();
+    }
+
+    search.addEventListener('input', applySearch);
+
+    // Expand/collapse all
+    let expanded = true;
+    function setAllDetails(open){
+      qsa('details', content).forEach(d => d.open = open);
+      expanded = open;
+      expandAllBtn.textContent = open ? 'Recolher' : 'Expandir';
+    }
+    expandAllBtn.addEventListener('click', () => setAllDetails(!expanded));
+
+    // Print
+    printBtn.addEventListener('click', () => window.print());
+
+    // --- EDIT MODE ---
+    let editing = false;
+
+    function setEditable(on){
+      // Editable parts only (safe): headings, paragraphs, list items, summaries, callouts, hero text
+      qsa('h4, p, li, summary, .callout, .hero h3, .hero p', content)
+        .forEach(el => el.contentEditable = on);
+    }
+
+    // Defina seu PIN de edição aqui (troque antes de publicar/compartilhar o arquivo)
+    const EDIT_PIN = '202317*';
+
+    editToggle.addEventListener('click', () => {
+      // Para entrar em modo edição, pede o PIN
+      if (!editing) {
+        const pin = prompt('Digite a senha para editar o manual:');
+        if (pin !== EDIT_PIN) {
+          alert('Senha incorreta.');
+          return;
+        }
+      }
+
+      editing = !editing;
+      setEditable(editing);
+      editToggle.textContent = editing ? 'Encerrar edição' : 'Editar';
+    });
+
+    saveEdits.addEventListener('click', () => {
+      // Save current content HTML
+      localStorage.setItem('manualGestorEdits', content.innerHTML);
+      // Re-scan cards (in case of edits that changed structure)
+      cards = qsa('section.card', content);
+      updateCount();
+      alert('Alterações salvas neste navegador.');
+    });
+
+    // Initial state
+    setAllDetails(true);
+    setEditable(false);
+    updateCount();
+  </script>
+</body>
+</html>
